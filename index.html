@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>ふたりの家計簿</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top" class="top" hidden>
+  <button type="button" class="icon" data-act="prev" aria-label="前の月"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6 8.5 12l6 6"/></svg></button>
+  <div class="month" id="monthLabel"></div>
+  <button type="button" class="icon" data-act="next" aria-label="次の月"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></svg></button>
+  <button type="button" class="icon sync" data-act="reload" aria-label="最新に更新" id="syncBtn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg></button>
+</header>
+<main id="view"></main>
+<nav id="tabs" class="tabs" hidden>
+  <button type="button" data-tab="report"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="3.5" y="3" width="17" height="18" rx="3"/><path d="M8 16.5v-2M12 16.5v-6M16 16.5V8" stroke="var(--card)" stroke-width="2" stroke-linecap="round"/></svg></span>レポート</button>
+  <button type="button" data-tab="budget"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="12" r="9.5"/><path d="M12 12V2.5M12 12l7.5 5.5" stroke="var(--card)" stroke-width="2" stroke-linecap="round"/></svg></span>予算設定</button>
+  <button type="button" data-tab="input" class="fab"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>決済登録</button>
+  <button type="button" data-tab="fixed"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2.8 1.8 11.4h3V21h5.7v-5.6h3V21h5.7v-9.6h3z"/></svg></span>固定支出</button>
+  <button type="button" data-tab="settings"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><path d="M7 8.5h10M7 15.5h10" stroke="var(--card)" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="8.5" r="2.2" fill="var(--card)"/><circle cx="14.5" cy="15.5" r="2.2" fill="var(--card)"/></svg></span>詳細設定</button>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
